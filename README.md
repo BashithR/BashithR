@@ -5,6 +5,6 @@
 <h2 align="center">Get in touch</h2>
 
 <p align="center">
-  <a href="mailto:YOUR_EMAIL"><img src="https://img.shields.io/badge/GMAIL-7c3aed?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me"></a>
+  <a href="mailto:bashith.contact@gmail.com"><img src="https://img.shields.io/badge/GMAIL-7c3aed?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me"></a>
   <img src="https://komarev.com/ghpvc/?username=bashithr&color=7c3aed&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views">
 </p>
