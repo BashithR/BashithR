@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./readme.svg" width="100%" alt="Bashith Ratnaweera: Fullstack Developer, UI/UX Designer and Video Editor. 3rd Year CS at IIT Sri Lanka (University of Westminster), building a portfolio and learning AI and Animation. Includes tech stack.">
+  <img src="" width="100%" alt="Bashith Ratnaweera: Fullstack Developer, UI/UX Designer and Video Editor. 3rd Year CS at IIT Sri Lanka (University of Westminster), building a portfolio and learning AI and Animation. Includes tech stack.">
 </p>
 
 <h3 align="center">GitHub Stats</h3>
