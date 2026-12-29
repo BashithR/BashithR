@@ -16,11 +16,11 @@ CARDS = {
     "stats": SUMMARY + f"stats?username={USER}&theme=midnight_purple",
     "langs": SUMMARY + f"repos-per-language?username={USER}&theme=midnight_purple",
     "hours": SUMMARY + f"productive-time?username={USER}&theme=midnight_purple&utcOffset=5.5",
-    "streak": f"https://streak-stats.demolab.com/?user={USER}&background=000000&hide_border=true"
+    "streak": f"https://streak-stats.demolab.com/?user={USER}&background=000000&hide_border=true&disable_animations=true"
               f"&stroke={border}&ring={accent}&fire={soft}&currStreakNum=ffffff&sideNums=ffffff"
               f"&currStreakLabel={soft}&sideLabels={soft}&dates={dates}",
     "graph": f"https://github-readme-activity-graph.vercel.app/graph?username={USER}&bg_color=000000"
-             f"&color={soft}&line={accent}&point={point}&area=true&hide_border=true",
+             f"&color={soft}&line={accent}&point={point}&area=true&hide_border=true&hide_title=true&height=360",
 }
 
 def to_red(match):
@@ -35,6 +35,10 @@ def to_red(match):
     r, g, b = colorsys.hls_to_rgb(353 / 360, light, sat)
     return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
 
+# Animations don't play in a card nested inside another image, so show the finished state.
+STILL = (b"<style>*{animation:none!important}"
+         b".ct-line{stroke-dasharray:none!important;stroke-dashoffset:0!important}</style></svg>")
+
 def fetch(url):
     for attempt in range(3):
         try:
@@ -44,6 +48,7 @@ def fetch(url):
                 if THEME == "red":
                     text = data.decode("utf-8")
                     data = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", to_red, text).encode("utf-8")
+                data = STILL.join(data.rsplit(b"</svg>", 1))
                 return "data:image/svg+xml;base64," + base64.b64encode(data).decode()
             print("Not an SVG:", url)
         except Exception as e:
